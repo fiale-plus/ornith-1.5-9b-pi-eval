@@ -1,0 +1,46 @@
+{
+  "release": "Ornith-1.5-9B-pi-v2",
+  "base_model": "ornith-ai/Ornith-1.5-9B",
+  "adapter_spec": {
+    "targets": "32 QSA self_attn.{q,k,v,o}_proj (all 24 GDN layers frozen)",
+    "rank": 8,
+    "alpha": 16,
+    "trainable_params": 1966080,
+    "trainable_pct": 0.0209,
+    "epochs": 1,
+    "updates": 20,
+    "lr": 4e-5,
+    "mean_dW_frobenius": 0.0506,
+    "max_dW_frobenius": 0.0895,
+    "gguf_lora_bytes": 3937000,
+    "train_hardware": "Single 24 GB NVIDIA L4 GPU (~6.4 min, 20 steps)"
+  },
+  "matched_16task_np1_t06_rb2048": {
+    "combined_16": {
+      "stock": {"pass": "6/16", "pct": 37.5, "out_tok": 168054, "tok_per_solve": 28009.0, "wall_s": 4883.4},
+      "v2_lora": {"pass": "9/16", "pct": 56.3, "out_tok": 156397, "tok_per_solve": 17377.4, "wall_s": 4537.5},
+      "paired_wins_losses": "4-1"
+    },
+    "deep8_python_multifile": {
+      "stock": {"pass": "4/8", "pct": 50.0, "turns": 138, "out_tok": 87164, "tok_per_solve": 21791.0, "wall_s": 2371.9},
+      "v2_lora": {"pass": "6/8", "pct": 75.0, "turns": 124, "out_tok": 78479, "tok_per_solve": 13079.8, "wall_s": 2173.9},
+      "paired_wins_losses": "3-1"
+    },
+    "gen8_cross_domain": {
+      "stock": {"pass": "2/8", "pct": 25.0, "turns": 91, "edits": 10, "out_tok": 80890, "tok_per_solve": 40445.0, "wall_s": 2511.5},
+      "v2_lora": {"pass": "3/8", "pct": 37.5, "turns": 135, "edits": 22, "out_tok": 77918, "tok_per_solve": 25972.7, "wall_s": 2363.6},
+      "paired_wins_losses": "1-0",
+      "by_category": {
+        "rust": {"stock": "0/2", "v2_lora": "0/2"},
+        "nodejs": {"stock": "0/2", "v2_lora": "0/2"},
+        "py_hard_mvcc_asyncio": {"stock": "0/2", "v2_lora": "1/2"},
+        "ops_bash_git": {"stock": "2/2 (16477 tok, 411.7s)", "v2_lora": "2/2 (14100 tok, 357.4s)"}
+      }
+    }
+  },
+  "batched_b4_holdouts": {
+    "deep8_b4": {"stock": "1/8 (12.5%)", "v2_lora": "3/8 (37.5%)"},
+    "short4_audits_b4_t06": {"stock": "4/4 (5106 tok, 149.0s)", "v2_lora": "4/4 (1456 tok, 55.1s)"},
+    "short11_valid_b4_t06": {"stock": "11/11 (57 tr, 19378 tok)", "v2_lora": "10/11 (47 tr, 16878 tok)"}
+  }
+}

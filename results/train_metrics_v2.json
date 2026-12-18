@@ -1,0 +1,31 @@
+{
+  "base_model": "ornith-ai/Ornith-1.5-9B",
+  "targeted_projections": 32,
+  "rank": 8,
+  "alpha": 16,
+  "lr": 4e-05,
+  "epochs": 2,
+  "train_examples": 80,
+  "val_examples": 16,
+  "total_updates": 40,
+  "elapsed_s": 3504.1,
+  "history": [
+    {
+      "epoch": 0,
+      "step": 0,
+      "val_loss": 0.80695
+    },
+    {
+      "epoch": 1,
+      "step": 20,
+      "train_loss": 0.67155,
+      "val_loss": 0.76185
+    },
+    {
+      "epoch": 2,
+      "step": 40,
+      "train_loss": 0.63135,
+      "val_loss": 0.7427
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.DS_Store
+*.gguf
+*.safetensors
+llama.cpp/
+ornith_v2_out/

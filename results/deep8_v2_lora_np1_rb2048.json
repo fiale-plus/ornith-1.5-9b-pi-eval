@@ -1,0 +1,109 @@
+{
+  "model": "local/ornith-9b (+ ornith-1.5-9b-pi-lora-f16.gguf:1.0)",
+  "settings": {
+    "np": 1,
+    "temp": 0.6,
+    "top_p": 0.95,
+    "reasoning_budget": 2048,
+    "effort": "high",
+    "timeout_s": 300
+  },
+  "pass": "6/8",
+  "pass_pct": 75.0,
+  "total_turns": 124,
+  "total_edit_calls": 33,
+  "total_edit_errors": 1,
+  "total_out_tok": 78479,
+  "out_tok_per_solve": 13079.8,
+  "sum_wall_s": 2173.9,
+  "results": [
+    {
+      "id": "deep_01_kv_wal",
+      "passed": false,
+      "passed_smoke": true,
+      "turns": 21,
+      "edit_calls": 3,
+      "edit_errors": 0,
+      "write_calls": 0,
+      "out_tok": 10983,
+      "wall_s": 300.0
+    },
+    {
+      "id": "deep_02_scheduler_dag",
+      "passed": true,
+      "passed_smoke": true,
+      "turns": 16,
+      "edit_calls": 3,
+      "edit_errors": 0,
+      "write_calls": 0,
+      "out_tok": 3897,
+      "wall_s": 105.4
+    },
+    {
+      "id": "deep_03_http_router",
+      "passed": true,
+      "passed_smoke": true,
+      "turns": 18,
+      "edit_calls": 6,
+      "edit_errors": 0,
+      "write_calls": 0,
+      "out_tok": 9929,
+      "wall_s": 268.5
+    },
+    {
+      "id": "deep_04_csv_query",
+      "passed": true,
+      "passed_smoke": true,
+      "turns": 11,
+      "edit_calls": 5,
+      "edit_errors": 1,
+      "write_calls": 0,
+      "out_tok": 10819,
+      "wall_s": 300.0
+    },
+    {
+      "id": "deep_05_patch_engine",
+      "passed": true,
+      "passed_smoke": true,
+      "turns": 16,
+      "edit_calls": 5,
+      "edit_errors": 0,
+      "write_calls": 0,
+      "out_tok": 10583,
+      "wall_s": 300.0
+    },
+    {
+      "id": "deep_06_cron_sched",
+      "passed": true,
+      "passed_smoke": true,
+      "turns": 13,
+      "edit_calls": 5,
+      "edit_errors": 0,
+      "write_calls": 0,
+      "out_tok": 10231,
+      "wall_s": 300.0
+    },
+    {
+      "id": "deep_07_lock_manager",
+      "passed": true,
+      "passed_smoke": true,
+      "turns": 19,
+      "edit_calls": 2,
+      "edit_errors": 0,
+      "write_calls": 1,
+      "out_tok": 11649,
+      "wall_s": 300.01
+    },
+    {
+      "id": "deep_08_template_engine",
+      "passed": false,
+      "passed_smoke": false,
+      "turns": 10,
+      "edit_calls": 4,
+      "edit_errors": 0,
+      "write_calls": 0,
+      "out_tok": 10388,
+      "wall_s": 300.01
+    }
+  ]
+}
